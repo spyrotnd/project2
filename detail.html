@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop details | Hands On</title>
+  <meta name="description" content="Details, schedule and FAQ for a Hands On community workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar md:navbar-expand site-nav" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand site-brand" href="index.html">Hands<span class="site-brand__dot">·</span>On</a>
+
+        <dialog class="md:drawer drawer-end" id="nav-drawer" aria-labelledby="nav-drawer-title">
+          <div class="drawer-header">
+            <p class="drawer-title h6 mb-0" id="nav-drawer-title">Menu</p>
+            <button type="button" class="btn-close" data-bs-toggle="drawer" data-bs-target="#nav-drawer" aria-label="Close menu"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="index.html">Workshops</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="detail.html?id=1">Featured</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Register</a></li>
+            </ul>
+          </div>
+        </dialog>
+
+        <div class="nav-tools">
+          <button type="button" class="btn-outline theme-secondary btn-sm" id="theme-toggle" aria-pressed="false">Dark mode</button>
+          <span class="saved-indicator">Saved <span class="badge theme-primary" id="saved-count" aria-live="polite">0</span></span>
+          <button type="button" class="navbar-toggler" data-bs-toggle="drawer" data-bs-target="#nav-drawer" aria-controls="nav-drawer" aria-label="Open menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container py-5">
+    <nav aria-label="Breadcrumb" class="mb-3">
+      <a href="index.html#workshops" class="back-link">&larr; All workshops</a>
+    </nav>
+
+    <header class="detail-head mb-4">
+      <p class="eyebrow mb-2" id="detail-category">Workshop</p>
+      <h1 id="detail-title" class="display-title">Loading workshop…</h1>
+      <p class="lead fg-3" id="detail-lead"></p>
+    </header>
+
+    <div class="row g-5">
+      <div class="col-12 md:col-8">
+        <section class="mb-5" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p id="detail-overview" class="overview is-collapsed"></p>
+          <button type="button" class="btn-text p-0" id="read-more" aria-expanded="false" aria-controls="detail-overview">Read more</button>
+        </section>
+
+        <figure class="detail-media mb-5">
+          <img id="detail-image" src="images/hero-1.svg" alt="" width="800" height="500">
+          <figcaption class="fg-3 mt-2" id="detail-caption"></figcaption>
+        </figure>
+
+        <section class="mb-5" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <div class="accordion">
+            <details class="accordion-item" name="faq" open>
+              <summary class="accordion-header">Do I need any experience?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+              </summary>
+              <div class="accordion-body">Check the level in the sidebar. Beginner and All levels sessions assume no experience at all.</div>
+            </details>
+            <details class="accordion-item" name="faq">
+              <summary class="accordion-header">What should I bring?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+              </summary>
+              <div class="accordion-body">Materials are included unless the overview says otherwise. Bring water and clothes you can get a little messy in.</div>
+            </details>
+            <details class="accordion-item" name="faq">
+              <summary class="accordion-header">Can I cancel my registration?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+              </summary>
+              <div class="accordion-body">Yes. Send us a message through the registration page at least 48 hours before the start time and we will free up your seat.</div>
+            </details>
+            <details class="accordion-item" name="faq">
+              <summary class="accordion-header">Is the venue accessible?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+              </summary>
+              <div class="accordion-body">All venues have step-free entry. Tell us about any access needs in your registration message and we will plan ahead.</div>
+            </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="takeaways-title">
+          <h2 id="takeaways-title">What you will leave with</h2>
+          <ul class="takeaway-list" id="detail-takeaways"></ul>
+        </section>
+      </div>
+
+      <aside class="col-12 md:col-4" aria-labelledby="glance-title">
+        <div class="sidebar-card">
+          <h2 id="glance-title" class="h5">At a glance</h2>
+          <p class="mb-3"><span class="status-pill" id="detail-status">Checking…</span></p>
+          <dl class="meta-list" id="detail-meta"></dl>
+          <div class="d-flex flex-column gap-2 mt-4">
+            <a class="btn-solid theme-primary" id="detail-register" href="contact.html">Register for this workshop</a>
+            <button type="button" class="btn-outline theme-primary save-btn" id="detail-save" aria-pressed="false">Save</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card mt-4">
+          <h2 class="h5" id="numbers-title">By the numbers</h2>
+          <div class="facts-grid" id="detail-facts" role="list" aria-labelledby="numbers-title"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand mb-0">Hands·On Community Workshops</p>
+      <ul class="site-footer__links" aria-label="Footer">
+        <li><a href="index.html">Workshops</a></li>
+        <li><a href="detail.html?id=1">Featured</a></li>
+        <li><a href="contact.html">Register</a></li>
+      </ul>
+      <p class="site-footer__note mb-0">A student project. Photos are licensed stock images (credits in README).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

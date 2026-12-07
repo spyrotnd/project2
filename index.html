@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands On | Community Workshops</title>
+  <meta name="description" content="Browse hands-on community workshops, save your favourites and register online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar md:navbar-expand site-nav" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand site-brand" href="index.html">Hands<span class="site-brand__dot">·</span>On</a>
+
+        <dialog class="md:drawer drawer-end" id="nav-drawer" aria-labelledby="nav-drawer-title">
+          <div class="drawer-header">
+            <p class="drawer-title h6 mb-0" id="nav-drawer-title">Menu</p>
+            <button type="button" class="btn-close" data-bs-toggle="drawer" data-bs-target="#nav-drawer" aria-label="Close menu"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Workshops</a></li>
+              <li class="nav-item"><a class="nav-link" href="detail.html?id=1">Featured</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Register</a></li>
+            </ul>
+          </div>
+        </dialog>
+
+        <div class="nav-tools">
+          <button type="button" class="btn-outline theme-secondary btn-sm" id="theme-toggle" aria-pressed="false">Dark mode</button>
+          <span class="saved-indicator">Saved <span class="badge theme-primary" id="saved-count" aria-live="polite">0</span></span>
+          <button type="button" class="navbar-toggler" data-bs-toggle="drawer" data-bs-target="#nav-drawer" aria-controls="nav-drawer" aria-label="Open menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro container py-5" aria-labelledby="page-title">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 lg:col-7">
+          <p class="eyebrow mb-2">Winter &amp; spring 2027 season</p>
+          <h1 id="page-title" class="display-title">Learn something with your hands this season</h1>
+          <p class="lead fg-3">Small, friendly workshops run by local makers. Browse the list, save the ones you like and register in a minute.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn-solid theme-primary btn-lg" href="#workshops">Browse workshops</a>
+            <button type="button" class="btn-outline theme-primary btn-lg" data-bs-toggle="dialog" data-bs-target="#how-dialog">How registration works</button>
+          </div>
+        </div>
+        <div class="col-12 lg:col-5">
+          <ul class="stats-strip" aria-label="Season at a glance">
+            <li class="stats-strip__item"><span class="stats-strip__value" id="stat-total">0</span> workshops</li>
+            <li class="stats-strip__item"><span class="stats-strip__value" id="stat-open">0</span> open for registration</li>
+            <li class="stats-strip__item"><span class="stats-strip__value" id="stat-free">0</span> free to attend</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mb-5" aria-label="Featured workshops">
+      <div class="carousel" id="hero-carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="hero-slide hero-slide--1">
+              <p class="hero-slide__title">New: Build Your First Web Page</p>
+              <p class="hero-slide__text">A free three-hour session at the Central Library. Laptops provided.</p>
+              <a class="btn-solid theme-primary" href="detail.html?id=2">See the workshop</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="hero-slide hero-slide--2">
+              <p class="hero-slide__title">Get your hands in the clay</p>
+              <p class="hero-slide__text">Wheel-throwing for complete beginners. Only ten seats per class.</p>
+              <a class="btn-solid theme-primary" href="detail.html?id=1">See the workshop</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="hero-slide hero-slide--3">
+              <p class="hero-slide__title">Grow food on your balcony</p>
+              <p class="hero-slide__text">Containers, soil and easy crops. Take home a seedling.</p>
+              <a class="btn-solid theme-primary" href="detail.html?id=7">See the workshop</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="btn-outline theme-secondary btn-sm" data-bs-target="#hero-carousel" data-bs-slide="prev">Previous slide</button>
+          <button type="button" class="btn-outline theme-secondary btn-sm" data-bs-target="#hero-carousel" data-bs-slide="next">Next slide</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshops" class="container mb-5" aria-labelledby="workshops-title">
+      <div class="section-head">
+        <h2 id="workshops-title">Upcoming workshops</h2>
+        <div class="filter-group" role="group" aria-label="Filter by category" id="filter-group">
+          <!-- Filter buttons are added by js/main.js -->
+        </div>
+      </div>
+      <p class="fg-3" id="results-status" aria-live="polite"></p>
+      <div class="row g-4" id="card-grid">
+        <!-- Cards are rendered by js/main.js from js/data.js -->
+      </div>
+      <noscript><p>Please turn on JavaScript to see the list of workshops.</p></noscript>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="how-dialog" aria-labelledby="how-dialog-title">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="how-dialog-title">How registration works</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <ol class="mb-0">
+        <li>Open a workshop and check the date, place and price.</li>
+        <li>Press <strong>Register</strong> to go to the registration form.</li>
+        <li>We confirm your seat by email within two working days.</li>
+      </ol>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Got it</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand mb-0">Hands·On Community Workshops</p>
+      <ul class="site-footer__links" aria-label="Footer">
+        <li><a href="index.html">Workshops</a></li>
+        <li><a href="detail.html?id=1">Featured</a></li>
+        <li><a href="contact.html">Register</a></li>
+      </ul>
+      <p class="site-footer__note mb-0">A student project. Photos are licensed stock images (credits in README).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
